@@ -26,7 +26,8 @@
           },
           "configurations": {
             "production": {
-              "outputHashing": "all"
+              "outputHashing": "all",
+              "baseHref": "/sahaduddin-portfolio-frontend/"
             },
             "development": {
               "optimization": false,
