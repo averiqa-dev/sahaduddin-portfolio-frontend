@@ -1,10 +1,32 @@
-<div class="fixed inset-0 bg-black/70 z-[9998] flex justify-center items-center p-4 animate-fade-in" (click)="close.emit()">
-  <div class="bg-white rounded-lg w-full max-w-4xl max-h-[90vh] overflow-hidden relative animate-slide-up flex flex-col" (click)="$event.stopPropagation()">
-    <div class="bg-gradient-to-r from-indigo-600 to-purple-600 text-white p-4 sm:p-6 flex justify-between items-center flex-shrink-0">
+<div class="fixed inset-0 bg-black/70 z-[9998] flex justify-center items-center p-4 animate-fade-in"
+  (click)="close.emit()">
+  <div class="bg-white rounded-lg w-full max-w-4xl max-h-[90vh] overflow-hidden relative animate-slide-up flex flex-col"
+    (click)="$event.stopPropagation()">
+    <div
+      class="bg-gradient-to-r from-indigo-600 to-purple-600 text-white p-4 sm:p-6 flex justify-between items-center flex-shrink-0">
       <h3 class="text-xl sm:text-2xl font-bold">My Resume</h3>
-      <button (click)="close.emit()" class="w-9 h-9 rounded-full bg-white/20 hover:bg-white/30 hover:rotate-90 transition-transform duration-300 flex items-center justify-center">
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
-      </button>
+
+      <div class="flex items-center gap-3">
+        <!-- Download PDF Button -->
+        <a href="assets/Sahaduddin_Ansari_Resume.pdf" download="Sahaduddin_Ansari_Resume.pdf"
+          class="flex items-center gap-2 px-4 py-2 bg-white/10 hover:bg-white/20 text-white rounded-lg transition-all duration-300 font-semibold text-sm border border-white/20 shadow-sm hover:shadow-md">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+            stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+          </svg>
+          <span class="hidden sm:inline">Download PDF</span>
+        </a>
+
+        <!-- Close Button -->
+        <button (click)="close.emit()"
+          class="w-9 h-9 rounded-full bg-white/20 hover:bg-white/30 hover:rotate-90 transition-transform duration-300 flex items-center justify-center">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+            stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
     </div>
     <div class="p-6 sm:p-8 overflow-y-auto bg-gray-50 text-gray-800">
       <div class="max-w-3xl mx-auto">
@@ -19,86 +41,129 @@
           </p>
         </div>
 
-        <!-- Career Objective -->
+        <!-- Summary -->
         <div class="mb-8">
-          <h2 class="text-2xl font-bold text-indigo-700 border-b-2 border-indigo-200 pb-2 mb-4">Career Objective</h2>
-          <p>To secure a challenging position as a Frontend/UI Developer where I can effectively contribute my Angular development skills, UI/UX design knowledge, and collaborative mindset to build intuitive, scalable, and responsive web applications that deliver value to end users and the organization.</p>
+          <h2 class="text-2xl font-bold text-indigo-700 border-b-2 border-indigo-200 pb-2 mb-4">Summary</h2>
+          <p>Results-driven Frontend/UI/Full Stack Developer specializing in building highly interactive, scalable, and
+            responsive web applications. Expert in Angular (v14-17), React, Angular Material, and TypeScript, with
+            experience designing and implementing complex features like widget-based dashboards, AG-Grid tabular views,
+            and role-based access control. Proven ability to collaborate remotely in Agile environments and drive
+            successful application migrations from legacy stacks. Experienced in full-stack development using Node.js
+            and MariaDB, and deeply integrating Google AI Studio & Gemini API for AI Agents and "Vibe Coding" workflows.
+          </p>
+        </div>
+
+        <!-- Technical Skills -->
+        <div class="mb-8">
+          <h2 class="text-2xl font-bold text-indigo-700 border-b-2 border-indigo-200 pb-2 mb-4">Skills</h2>
+          <ul class="list-disc list-inside space-y-1">
+            <li><span class="font-semibold">Frontend:</span> Angular 14–17, React, TypeScript, HTML5, SCSS, Bootstrap 5,
+              Angular Material.</li>
+            <li><span class="font-semibold">Data Visualization:</span> AG-Grid, AmCharts 4 & 5.</li>
+            <li><span class="font-semibold">Backend:</span> Node.js, Express.js.</li>
+            <li><span class="font-semibold">Database:</span> MariaDB, Oracle.</li>
+            <li><span class="font-semibold">Tools & Platforms:</span> GitHub, VS Code, Postman (API Testing), Git, AWS.
+            </li>
+            <li><span class="font-semibold">AI & Prototyping Tools:</span> Google AI Studio (for UI sample creation and
+              AI-driven prototyping) and Gemini API/Canvas (for visual layout and AI Chatbots).</li>
+            <li><span class="font-semibold">Scripting & Automation:</span> Created automation scripts and Angular CLI
+              commands; assisted in GitHub Actions setup for build verification.</li>
+            <li><span class="font-semibold">Methodologies & Service Mgmt:</span> Agile Development, Jira, ServiceNow.
+            </li>
+            <li><span class="font-semibold">Design:</span> UI/UX principles, modern Logo Graphic Design.</li>
+          </ul>
         </div>
 
         <!-- Professional Experience -->
         <div class="mb-8">
-          <h2 class="text-2xl font-bold text-indigo-700 border-b-2 border-indigo-200 pb-2 mb-4">Professional Experience</h2>
+          <h2 class="text-2xl font-bold text-indigo-700 border-b-2 border-indigo-200 pb-2 mb-4">Professional Experience
+          </h2>
+
+          <div class="mb-6">
+            <h3 class="text-xl font-semibold text-gray-800">Full Stack Developer & AI Integrator</h3>
+            <p class="text-gray-600 italic">AverIQA Solutions Pvt. Ltd. | Oct 2025 – Present</p>
+            <ul class="list-disc list-inside mt-2 space-y-1 text-gray-700">
+              <li>Developing full-stack web applications using React, Angular, and Node.js with MariaDB, ensuring high
+                performance and scalable architecture.</li>
+              <li>Pioneered the implementation of <strong>"Vibe Coding"</strong> workflows by deeply integrating Google
+                AI Studio and the Gemini API to rapidly prototype, build, and deploy features.</li>
+              <li>Engineered AI-powered Assistants and Chatbots tailored for client websites (including the AverIQA
+                corporate website) to enhance user engagement.</li>
+              <li>Currently developing <strong>CRAACKKERR.com</strong>, an end-to-end platform providing
+                insurance-related certification courses and interactive mock tests.</li>
+              <li>Handling end-to-end deployment workflows using AWS, GitHub, and Postman for rigorous API testing.</li>
+              <li>Providing cross-functional value by designing modern logos and graphic assets for products.</li>
+            </ul>
+          </div>
+
           <div class="mb-6">
             <h3 class="text-xl font-semibold text-gray-800">Development Engineer</h3>
-            <p class="text-gray-600 italic">IPSO Management Pvt. Ltd. (Tofrum – Australia-based Company) | Apr 2024 – Present</p>
+            <p class="text-gray-600 italic">IPSO Management Pvt. Ltd. (Tofrum) - Australia | Remote | Apr 2024 – Sept
+              2025</p>
             <ul class="list-disc list-inside mt-2 space-y-1 text-gray-700">
-              <li>Designing and developing complex, interactive, and responsive UI components using Angular 17, Angular Material, and Bootstrap 5.</li>
-              <li>Implementing AG-Grid for advanced tabular views with filtering, sorting, pagination, and column resizing.</li>
-              <li>Creating widget-based dashboards with resizable/reorderable tiles and AmCharts 4 integration for data visualization.</li>
-              <li>Applying role-based permission logic and dynamic component rendering using static role mappings.</li>
-              <li>Building modular and dynamic forms with advanced validation.</li>
-              <li>Collaborating with cross-functional teams remotely in an Agile environment.</li>
-              <li><span class="font-semibold">Technologies Used:</span> Angular 17, TypeScript, Flex Layout, Angular Material 14.2.7, AG-Grid, AmCharts 4, SCSS, Bootstrap 5, Git</li>
+              <li>Designed and developed complex, interactive, and responsive UI components using Angular 17, Angular
+                Material, and Bootstrap 5.</li>
+              <li>Implemented AG-Grid for advanced tabular views with filtering, sorting, pagination, and column
+                resizing.</li>
+              <li>Created widget-based dashboards with resizable/reorderable tiles and integrated AmCharts 4 for data
+                visualization.</li>
+              <li>Applied role-based permission logic and dynamic component rendering for secure UI control.</li>
+              <li>Collaborated effectively with cross-functional teams remotely in an Agile environment.</li>
             </ul>
           </div>
+
           <div class="mb-6">
             <h3 class="text-xl font-semibold text-gray-800">Software Engineer</h3>
-            <p class="text-gray-600 italic">WorkXmate Technologies Pvt. Ltd., Noida | Feb 2017 – Nov 2018</p>
+            <p class="text-gray-600 italic">WorkXmate Technologies Pvt. Ltd., Noida, U.P | Jan 2021 – Mar 2024</p>
             <ul class="list-disc list-inside mt-2 space-y-1 text-gray-700">
-              <li>Migrated the company's cloud-based CRM application from legacy stack to Angular 14 with Angular Material.</li>
+              <li>Led migration of a cloud-based CRM application from legacy stack to Angular 14 with Angular Material.
+              </li>
               <li>Built dynamic dashboards, form components, and listing modules using reusable Angular components.</li>
-              <li>Used AmCharts4 for rendering real-time data visualizations in business dashboards.</li>
-              <li>Involved in backend testing for metadata-driven updates via SQL operations on development databases.</li>
+              <li>Used AmCharts 4 for real-time business dashboard visualizations.</li>
+              <li>Supported backend testing for metadata-driven updates via SQL operations on development databases.
+              </li>
             </ul>
           </div>
-          <div>
-            <h3 class="text-xl font-semibold text-gray-800">Software Trainee</h3>
-            <p class="text-gray-600 italic">WorkXmate Technologies Pvt. Ltd., Noida | Jan 2020 – Dec 2020</p>
-            <ul class="list-disc list-inside mt-2 space-y-1 text-gray-700">
-              <li>Understood metadata-driven architecture of the CRM product and supported the technical lead in development tasks.</li>
-              <li>Managed backend operations through direct SQL query execution (Insert, Update, Delete) to maintain accurate metadata.</li>
-              <li>Conducted production-level testing for backend updates and system workflows.</li>
-              <li>Independently learned Angular 14 and developed a dummy project UI using Angular Material and AmCharts4 for internal demo purposes.</li>
-            </ul>
-          </div>
-        </div>
 
-        <!-- Projects Highlights -->
-        <div class="mb-8">
-          <h2 class="text-2xl font-bold text-indigo-700 border-b-2 border-indigo-200 pb-2 mb-4">Projects Highlights</h2>
-          <ul class="list-disc list-inside space-y-1">
-            <li><span class="font-semibold">MSAT (OFI, Assets, Supplier, Document, Records, Training Management)</span> – Enhanced UI with reusable components to improve user experience and maintainability across modules.</li>
-            <li><span class="font-semibold">WXM ERP (CRM)</span> – Worked on internal metadata management by executing queries through a UI platform to update attribute configurations efficiently.</li>
-            <li><span class="font-semibold">Order Management System</span> (Built a full-stack web application using Angular 17, Node.js, Express.js, and MariaDB for managing orders. Implemented CRUD operations, authentication, role-based access, and responsive UI design.)</li>
-          </ul>
-        </div>
-        
-        <!-- Technical Skills -->
-        <div class="mb-8">
-          <h2 class="text-2xl font-bold text-indigo-700 border-b-2 border-indigo-200 pb-2 mb-4">Technical Skills</h2>
-          <ul class="list-disc list-inside space-y-1">
-            <li><span class="font-semibold">Frontend:</span> Angular 14-17, HTML5, SCSS, Bootstrap 5, Amcharts4&5, Angular Material, AG-Grid.</li>
-            <li><span class="font-semibold">Backend:</span> Node.js, Express.js</li>
-            <li><span class="font-semibold">Database:</span> Oracle, MariaDB</li>
-            <li><span class="font-semibold">Tools & Platforms:</span> GitHub, VS Code, Postman</li>
-            <li><span class="font-semibold">Other:</span> API Testing, Responsive Design</li>
-          </ul>
+          <div>
+            <h3 class="text-xl font-semibold text-gray-800">Software Engineer Intern</h3>
+            <p class="text-gray-600 italic">WorkXmate Technologies Pvt. Ltd., Noida, U.P | Jan 2020 – Dec 2020</p>
+            <ul class="list-disc list-inside mt-2 space-y-1 text-gray-700">
+              <li>Managed backend operations through SQL query execution (Insert, Update, Delete) to maintain accurate
+                product metadata.</li>
+              <li>Gained deep understanding of the metadata-driven architecture of the CRM product.</li>
+              <li>Independently learned Angular 14 and developed a demo UI project using Angular Material and AmCharts
+                4.</li>
+            </ul>
+          </div>
         </div>
 
         <!-- Education -->
         <div class="mb-8">
           <h2 class="text-2xl font-bold text-indigo-700 border-b-2 border-indigo-200 pb-2 mb-4">Education</h2>
-          <ul class="list-disc list-inside">
-            <li>MCA – CSJM University, Kanpur (2020)</li>
-            <li>B.Sc. - Mahakavi Tulsidas Mahavidhyalaya Paraspur, Gonda (2014)</li>
+          <ul class="list-disc list-inside space-y-2">
+            <li>
+              <span class="font-semibold text-gray-800">MCA</span> – CSJM University Kanpur (U.P)
+              <span class="text-gray-600 text-sm italic ml-2">Aug 2017 – Jun 2020</span>
+            </li>
+            <li>
+              <span class="font-semibold text-gray-800">DCA</span> – RAMA Technical Degree College (U.P)
+              <span class="text-gray-600 text-sm italic ml-2">Sept 2014 – Sept 2015</span>
+            </li>
+            <li>
+              <span class="font-semibold text-gray-800">B.Sc.</span> – Dr. Ram Manohar Lohiya Avadh University (U.P)
+              <span class="text-gray-600 text-sm italic ml-2">Aug 2012 – Aug 2014</span>
+            </li>
           </ul>
         </div>
-        
+
         <!-- Certifications & Trainings -->
         <div class="mb-8">
-          <h2 class="text-2xl font-bold text-indigo-700 border-b-2 border-indigo-200 pb-2 mb-4">Certifications & Trainings</h2>
-           <ul class="list-disc list-inside space-y-1">
-            <li><span class="font-semibold">Angular (Full App) with Angular Material – Udemy</span> (Completed on 04/06/2023)</li>
+          <h2 class="text-2xl font-bold text-indigo-700 border-b-2 border-indigo-200 pb-2 mb-4">Certifications &
+            Trainings</h2>
+          <ul class="list-disc list-inside space-y-1">
+            <li><span class="font-semibold">Angular (Full App) with Angular Material – Udemy</span> (Completed on
+              04/06/2023)</li>
             <li><span class="font-semibold">Git & GitHub Essentials</span></li>
             <li><span class="font-semibold">Agile Development Fundamentals</span></li>
           </ul>

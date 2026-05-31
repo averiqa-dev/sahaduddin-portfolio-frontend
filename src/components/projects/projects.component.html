@@ -1,54 +1,135 @@
-<section id="projects" class="py-20 sm:py-28 bg-slate-50">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="text-center mb-16" appReveal>
+<section id="projects" class="py-20 sm:py-28 bg-slate-50 relative overflow-hidden">
+  <!-- Soft Ambient Backdrop Glow Spheres -->
+  <div class="absolute top-1/4 left-1/10 w-96 h-96 rounded-full bg-indigo-500/5 blur-[130px] pointer-events-none"></div>
+  <div class="absolute bottom-1/4 right-1/10 w-96 h-96 rounded-full bg-purple-500/5 blur-[130px] pointer-events-none"></div>
+  
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    
+    <!-- Section Title Block -->
+    <div class="text-center mb-20" appReveal>
       <span class="inline-block bg-indigo-100 text-indigo-700 px-4 py-2 rounded-full text-sm font-semibold mb-4">
-        💼 Portfolio
+        💼 Professional Portfolio
       </span>
-      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-gray-900 mb-4">
-        Featured Projects
+      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-gray-900 mb-4 tracking-tight">
+        Featured Engineering Projects
       </h2>
-      <p class="text-lg text-gray-600 max-w-2xl mx-auto">
-        A selection of recent projects that showcase my skills and passion for development.
+      <p class="text-lg text-gray-600 max-w-2xl mx-auto leading-relaxed">
+        A detailed showcase of core web applications, enterprise platforms, and custom AI agents reflecting professional-grade execution.
       </p>
     </div>
+
+    <!-- Alternating Zig-Zag Case Study Rows -->
     @if (projects().length > 0) {
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
-        @for (project of projects(); track project.title) {
-          <div class="bg-white rounded-2xl shadow-lg overflow-hidden group transform hover:-translate-y-2 transition-all duration-300" appReveal>
-            <div class="relative">
-              <img [src]="project.imageUrl" alt="{{ project.title }}" class="w-full h-64 object-cover transition-transform duration-300 group-hover:scale-105">
-              <div class="absolute inset-0 bg-black/20"></div>
-              <span class="absolute top-4 left-4 bg-indigo-600 text-white text-xs font-bold px-3 py-1 rounded-full">{{ project.category }}</span>
+      <div class="space-y-24 lg:space-y-36">
+        @for (project of projects(); track project.title; let idx = $index) {
+          
+          <!-- Alternating Project Row -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center group" appReveal>
+            
+            <!-- Image Panel (Left on Even index, Right on Odd index) -->
+            <div class="lg:col-span-6 relative flex justify-center" [class.lg:order-2]="idx % 2 === 1">
+              <!-- Glow back-sphere aura on hover -->
+              <div class="absolute inset-0 bg-gradient-to-tr from-indigo-500/10 to-purple-500/10 rounded-3xl blur-2xl transform scale-95 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
+              
+              <!-- Visual rounded screenshot card container -->
+              <div class="relative rounded-2xl overflow-hidden shadow-lg border border-slate-200/60 bg-white p-2 transform transition-transform duration-500 group-hover:scale-[1.01] hover:shadow-2xl w-full">
+                <img 
+                  [src]="project.imageUrl" 
+                  alt="Widescreen application mockup preview of {{ project.title }}" 
+                  class="w-full h-auto object-cover rounded-xl scale-100 group-hover:scale-102 transition-transform duration-500 ease-out"
+                />
+                <!-- Subtle glass reflection vignette -->
+                <div class="absolute inset-0 bg-slate-950/10 pointer-events-none rounded-xl"></div>
+              </div>
             </div>
-            <div class="p-6">
-              <h3 class="text-xl font-bold text-gray-900 mb-2">{{ project.title }}</h3>
-              <p class="text-gray-600 mb-4 h-12">{{ project.description }}</p>
-              <div class="flex flex-wrap gap-2 mb-6">
+            
+            <!-- Case Study Content Panel (Right on Even index, Left on Odd index) -->
+            <div class="lg:col-span-6 text-left flex flex-col items-start" [class.lg:order-1]="idx % 2 === 1">
+              
+              <!-- Category badge -->
+              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-50 border border-indigo-100 text-xs font-bold text-indigo-700 mb-4 select-none uppercase tracking-wider">
+                {{ project.category }}
+              </span>
+              
+              <!-- Project Title -->
+              <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-4 group-hover:text-indigo-600 transition-colors duration-300">
+                {{ project.title }}
+              </h3>
+              
+              <!-- Full Case Study Description -->
+              <p class="text-slate-600 leading-relaxed mb-6 text-sm sm:text-base font-medium">
+                {{ project.details.longDescription || project.description }}
+              </p>
+              
+              <!-- Structured Key Features (Bullet list) -->
+              @if (project.details.features && project.details.features.length > 0) {
+                <div class="mb-6">
+                  <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">Key Solutions & Features:</h4>
+                  <ul class="space-y-2.5 text-sm text-slate-600 font-semibold">
+                    @for (feat of project.details.features.slice(0, 3); track feat) {
+                      <li class="flex items-start gap-2.5">
+                        <svg class="w-5 h-5 text-green-500 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                        </svg>
+                        <span>{{ feat }}</span>
+                      </li>
+                    }
+                  </ul>
+                </div>
+              }
+              
+              <!-- Dynamic Structured Tech Badges -->
+              <div class="flex flex-wrap gap-2 mb-8 select-none">
                 @for(tag of project.tags; track tag) {
-                  <span class="bg-slate-100 text-slate-600 text-xs font-semibold px-3 py-1 rounded-full">{{ tag }}</span>
+                  <span 
+                    [class.bg-indigo-50]="tag === 'Angular' || tag === 'TypeScript' || tag === 'RxJS'"
+                    [class.text-indigo-600]="tag === 'Angular' || tag === 'TypeScript' || tag === 'RxJS'"
+                    [class.border-indigo-100]="tag === 'Angular' || tag === 'TypeScript' || tag === 'RxJS'"
+                    
+                    [class.bg-sky-50]="tag === 'React' || tag === 'UI/UX Design' || tag === 'Figma' || tag === 'UI/UX'"
+                    [class.text-sky-600]="tag === 'React' || tag === 'UI/UX Design' || tag === 'Figma' || tag === 'UI/UX'"
+                    [class.border-sky-100]="tag === 'React' || tag === 'UI/UX Design' || tag === 'Figma' || tag === 'UI/UX'"
+                    
+                    [class.bg-green-50]="tag === 'HTML5' || tag === 'CSS3' || tag === 'JavaScript'"
+                    [class.text-green-600]="tag === 'HTML5' || tag === 'CSS3' || tag === 'JavaScript'"
+                    [class.border-green-100]="tag === 'HTML5' || tag === 'CSS3' || tag === 'JavaScript'"
+
+                    [class.bg-amber-50]="tag === 'Gemini AI' || tag === 'AI Agents'"
+                    [class.text-amber-600]="tag === 'Gemini AI' || tag === 'AI Agents'"
+                    [class.border-amber-100]="tag === 'Gemini AI' || tag === 'AI Agents'"
+
+                    class="text-[10px] font-bold px-2.5 py-1 rounded-md border bg-slate-50 text-slate-500 border-slate-100">
+                    {{ tag }}
+                  </span>
                 }
               </div>
-              <div class="flex items-center justify-between">
-                <button (click)="viewProject.emit(project)" class="font-semibold text-indigo-600 hover:text-indigo-800 transition-colors duration-300 group/link inline-flex items-center">
-                  Learn More
-                  <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-1 transform group-hover/link:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                  </svg>
-                </button>
+              
+              <!-- High-Conversion CTAs -->
+              <div class="flex flex-col sm:flex-row items-center gap-6 pt-2 w-full sm:w-auto">
+                <!-- View Live CTA -->
                 @if(project.liveUrl && project.liveUrl !== '#') {
-                  <a [href]="project.liveUrl" target="_blank" class="font-semibold text-amber-600 hover:text-amber-800 transition-colors duration-300 group/link inline-flex items-center text-sm">
-                    View Live
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <a [href]="project.liveUrl" target="_blank" class="w-full sm:w-auto inline-flex justify-center items-center gap-2.5 px-6 py-3 bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white text-sm font-bold rounded-xl shadow-md shadow-amber-500/15 hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 whitespace-nowrap flex-shrink-0" title="Launch live application for {{ project.title }}">
+                    Launch Live Project
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                     </svg>
                   </a>
                 }
+                
+                <!-- Case Study Details trigger -->
+                <button (click)="viewProject.emit(project)" class="group/btn w-full sm:w-auto inline-flex justify-center items-center gap-2.5 text-sm font-bold text-indigo-600 hover:text-indigo-800 transition-colors duration-300 whitespace-nowrap" title="Read complete case study breakdown for {{ project.title }}">
+                  Full Case Study
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 flex-shrink-0 transform transition-transform duration-300 group-hover/btn:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                  </svg>
+                </button>
               </div>
+
             </div>
+            
           </div>
         }
       </div>
     }
   </div>
 </section>
-<!-- this is new -->

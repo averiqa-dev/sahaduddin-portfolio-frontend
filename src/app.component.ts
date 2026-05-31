@@ -11,6 +11,7 @@ import { ProjectsComponent } from './components/projects/projects.component';
 import { ContactComponent } from './components/contact/contact.component';
 import { FooterComponent } from './components/footer/footer.component';
 import { ResumeModalComponent } from './components/resume-modal/resume-modal.component';
+import { ChatbotComponent } from './components/chatbot/chatbot.component';
 
 @Component({
   selector: 'app-root',
@@ -25,6 +26,7 @@ import { ResumeModalComponent } from './components/resume-modal/resume-modal.com
     ContactComponent,
     FooterComponent,
     ResumeModalComponent,
+    ChatbotComponent,
   ],
   templateUrl: './app.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
